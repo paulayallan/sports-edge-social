@@ -3,7 +3,7 @@
 1. Fonts (once per session):
    GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --filter=blob:none --sparse https://github.com/google/fonts /home/claude/google/fonts
    cd /home/claude/google/fonts && git sparse-checkout set ofl/saira ofl/barlow ofl/azeretmono
-2. Write posts.json (types: cover, call, locked, record, calledit, exact, streak, story, week — see render.py).
+2. Write posts.json. USE THE v2 STYLE (Paula approved 8 Dec): cover2, call2, calledit2. Older types (locked, story, exact, week) remain for slides without a v2 version.
 3. python3 tools/render.py posts.json <YYYY-MM-DD>/   (needs playwright + /usr/bin/google-chrome)
 4. Commit + push the PNGs; public URL:
    https://raw.githubusercontent.com/paulayallan/sports-edge-social/main/<YYYY-MM-DD>/<file>.png

@@ -144,6 +144,55 @@ def week(p):
 T = dict(cover=cover, call=call, locked=locked, record=record, calledit=calledit, exact=exact, streak=streak, story=story, week=week)
 
 
+# ---------- v2 "loud" style ----------
+GLOW = "background:#05060C;background-image:radial-gradient(900px 700px at {a} ,{c1},transparent 60%),radial-gradient(800px 700px at {b},{c2},transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);"
+
+def bg(a="0% 0%", c1="rgba(255,178,63,.35)", b="100% 100%", c2="rgba(127,109,255,.40)"):
+    return GLOW.format(a=a, b=b, c1=c1, c2=c2)
+
+def chip(t, col="#E9EBF7", fill="rgba(255,255,255,.06)"):
+    return f'<span class="m" style="display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:2px solid {col};color:{col};background:{fill};font-size:24px;letter-spacing:.2em;border-radius:999px">{e(t)}</span>'
+
+def cover2(p):
+    return f"""<div class="f" style="padding:80px;justify-content:space-between;{bg('10% 20%','rgba(255,178,63,.45)','95% 90%','rgba(127,109,255,.55)')}position:relative;overflow:hidden">
+<div style="display:flex;justify-content:space-between">{chip(p['label'])}<span class="m" style="font-size:24px;letter-spacing:.2em;color:#E9EBF7">{e(p.get('date',''))}</span></div>
+<div style="position:relative">
+<div class="s" style="position:absolute;right:-60px;top:-170px;font-size:520px;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.08)">{e(p.get('n','4'))}</div>
+<h1 class="s" style="margin:0;font-size:190px;line-height:.86;letter-spacing:-.03em;position:relative">THE<br>CALL<br><span style="background:linear-gradient(90deg,#FFB23F,#FF7A3F);-webkit-background-clip:text;color:transparent">IS IN.</span></h1></div>
+<div style="display:flex;align-items:center;gap:18px"><span style="width:56px;height:6px;background:#FFB23F"></span><span class="m" style="font-size:26px;letter-spacing:.25em">SPORTS EDGE</span></div></div>"""
+
+def call2(p):
+    pct = int(round(p['prob']*100)); pc = '#FFB23F' if p['pick_side']=='home' else '#7F6DFF'
+    pick_team = p['home'] if p['pick_side']=='home' else p['away']; other = p['away'] if p['pick_side']=='home' else p['home']
+    where = 'at' if p['pick_side']=='away' else 'v'
+    return f"""<div class="f" style="padding:80px;justify-content:space-between;{bg('100% 0%','rgba(127,109,255,.55)','0% 100%','rgba(255,178,63,.30)')}position:relative;overflow:hidden">
+<div class="s" style="position:absolute;right:-40px;bottom:120px;font-size:430px;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.07)">{pct}%</div>
+<div style="display:flex;justify-content:space-between;align-items:center">{chip(p['label'], pc, 'rgba(0,0,0,.25)')}<span class="m" style="font-size:24px;letter-spacing:.15em">{e(p['kickoff'])}</span></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:18px">
+<span class="m dim" style="font-size:28px;letter-spacing:.3em">OUR CALL</span>
+<h1 class="s" style="margin:0;font-size:{150 if len(pick_team)<11 else 118}px;line-height:.88;letter-spacing:-.02em;color:{pc}">{e(pick_team)}</h1>
+<div style="display:flex;align-items:center;gap:24px"><span class="s" style="font-size:96px;line-height:1;background:#E9EBF7;color:#05060C;padding:6px 26px;transform:rotate(-3deg);display:inline-block">{e(p['margin'])}</span>
+<span class="s" style="font-size:44px;color:#8B92B7">{where} {e(other)}</span></div>
+<span class="m" style="font-size:30px;letter-spacing:.1em;margin-top:18px">PROJECTED {e(p['score'])}</span></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="s" style="font-size:120px;line-height:1">{pct}%</span><span class="m dim" style="font-size:24px;letter-spacing:.2em">CONFIDENCE</span></div>
+<div style="height:20px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden"><div style="width:{pct}%;height:100%;background:linear-gradient(90deg,{pc},#E9EBF7)"></div></div>
+<div class="m good" style="display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:.14em;margin-top:8px">{LOCK.format(s=24,c='#35D3A0')}LOCKED {e(p['locked'])} · BEFORE KICK-OFF</div></div></div>"""
+
+def calledit2(p):
+    return f"""<div class="f" style="padding:80px;justify-content:space-between;{bg('50% 30%','rgba(53,211,160,.40)','100% 100%','rgba(127,109,255,.30)')}position:relative;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center">{chip(p['label'],'#35D3A0','rgba(0,0,0,.25)')}<span class="m" style="font-size:24px;letter-spacing:.15em">{e(p['date'])}</span></div>
+<div style="position:relative">
+<div class="m" style="position:absolute;right:0;top:-40px;transform:rotate(8deg);border:4px solid #35D3A0;color:#35D3A0;padding:14px 22px;font-size:26px;letter-spacing:.2em;font-weight:500">✓ LOCKED BEFORE KICK-OFF</div>
+<h1 class="s" style="margin:0;font-size:200px;line-height:.85;letter-spacing:-.03em">CALLED<br><span style="color:#35D3A0">IT.</span></h1></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<span class="s" style="font-size:250px;line-height:.82;letter-spacing:-.04em">{e(p['final_score'])}</span>
+<span class="s" style="font-size:56px">{e(p['headline'])}</span>
+<span class="m dim" style="font-size:28px;letter-spacing:.12em">{e(p['proj'])}</span></div></div>"""
+
+T.update(cover2=cover2, call2=call2, calledit2=calledit2)
+
+
 async def main(src, out):
     posts = json.load(open(src))
     out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True)
