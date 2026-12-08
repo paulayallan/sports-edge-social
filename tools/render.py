@@ -96,8 +96,8 @@ def calledit(p):
 <div class="card" style="padding:32px 36px;display:flex;flex-direction:column;gap:14px"><span class="m dim" style="font-size:22px">Our call</span><span class="s home" style="font-size:60px">{e(p['pick'])}</span><span class="m" style="font-size:24px;letter-spacing:.05em">{e(p['proj'])}</span></div>
 <div class="card" style="border-color:#35D3A0;padding:32px 36px;display:flex;flex-direction:column;gap:14px"><span class="m dim" style="font-size:22px">Final score</span><span class="s" style="font-size:60px">{e(p['final'])}</span><span class="m" style="font-size:24px;letter-spacing:.05em">{e(p['vs'])}</span></div></div>
 <div class="m good" style="display:flex;align-items:center;gap:14px;background:#111629;border:2px solid #2A3358;padding:24px 32px;font-size:22px;letter-spacing:.12em">{LOCK.format(s=26,c='#35D3A0')}Call locked {e(p['locked'])}</div>
-<div style="margin-top:auto;border-top:2px solid #1C2340;padding-top:32px;display:flex;justify-content:space-between;align-items:baseline"><span class="m dim" style="font-size:24px">{e(p['record_label'])}</span><span class="s" style="font-weight:700;font-size:52px">{e(p['record'])}</span></div>
-<div style="display:flex;justify-content:flex-end"><span class="s home" style="font-weight:700;font-size:30px;letter-spacing:.12em">Link in bio</span></div></div>"""
+{f'<div style="margin-top:auto;border-top:2px solid #1C2340;padding-top:32px;display:flex;justify-content:space-between;align-items:baseline"><span class="m dim" style="font-size:24px">{e(p["record_label"])}</span><span class="s" style="font-weight:700;font-size:52px">{e(p["record"])}</span></div>' if p.get('record') else ''}
+<div style="margin-top:auto;display:flex;justify-content:flex-end"><span class="s home" style="font-weight:700;font-size:30px;letter-spacing:.12em">Link in bio</span></div></div>"""
 
 
 def exact(p):
